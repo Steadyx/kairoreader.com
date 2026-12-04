@@ -117,7 +117,7 @@ export const homeContent = {
       emphasis: "read.",
     },
     lede:
-      "Your books. Your pace. A thoughtful Android reader that lets you settle into a page, find your focus, and keep the world on pause.",
+      "Free, open-source RSVP reader for Android. Open your own EPUBs, PDFs and documents, then switch between the full page and word-by-word reading.",
     actions: {
       learnMore: { label: "See how it works", href: "#experience", icon: "arrow" },
       support: { ...siteContent.actions.support, label: "Buy me a coffee" },

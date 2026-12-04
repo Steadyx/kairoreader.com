@@ -1552,6 +1552,15 @@ img {
   border-top: 1px solid var(--line);
 }
 
+.article-step-image {
+  display: block;
+  width: min(100%, 200px);
+  height: auto;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
 .article-sections > section > span,
 .policy-rows article > span {
   color: var(--text-faint);
