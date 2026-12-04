@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import { Icon } from "../components/ui/Icon";
 import { PlayButton } from "../components/ui/PlayButton";
 import { siteContent } from "../content/site";
@@ -49,11 +49,29 @@ export function IntentPage(props: { page: SeoPage }) {
                   <div>
                     <h2>{section.title}</h2>
                     <p>{section.body}</p>
+                    <Show when={section.image}>
+                      {(image) => (
+                        <img
+                          class="article-step-image"
+                          src={image().src}
+                          alt={image().alt}
+                          width={image().width}
+                          height={image().height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                    </Show>
                   </div>
                 </section>
               )}
             </For>
           </div>
+          <Show when={props.page.installAfterSections}>
+            <div class="article-actions">
+              <PlayButton />
+            </div>
+          </Show>
           <aside class="related-card">
             <p class="eyebrow">{content.relatedEyebrow}</p>
             <div>

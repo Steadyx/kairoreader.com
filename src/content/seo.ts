@@ -1,4 +1,5 @@
 import { siteContent } from "./site";
+import type { ImageContent } from "./types";
 
 export const siteOrigin = siteContent.origin;
 
@@ -14,7 +15,9 @@ export type SeoPage = {
   sections: readonly {
     title: string;
     body: string;
+    image?: ImageContent;
   }[];
+  installAfterSections?: boolean;
   highlights: readonly string[];
   related: readonly string[];
 };
@@ -28,9 +31,9 @@ export type SeoRoute = {
 
 export const homeSeo: SeoRoute = {
   path: "/",
-  title: "Kairo: Focused RSVP and Bionic Reader for Android",
+  title: "Kairo: Free Open-Source RSVP Reader for Android",
   description:
-    "Read EPUB, PDF, DOCX and more with Kairo for Android. Move between a calm reader, adaptive RSVP and Bionic Reading while your data stays local.",
+    "Kairo is a free, open-source Android RSVP reader. Open EPUB, PDF and DOCX files, switch between reading modes and keep your library on your device.",
   keywords: [
     "Kairo reader",
     "Android RSVP reader",
@@ -54,96 +57,115 @@ export const privacyPolicySeo: SeoRoute = {
 export const seoPages: readonly SeoPage[] = [
   {
     path: "/rsvp-reading-app/",
-    navLabel: "RSVP reading",
-    eyebrow: "Focused speed",
-    title: "RSVP Reading App for Android Books and Documents | Kairo",
+    navLabel: "How RSVP works",
+    eyebrow: "Reading guide",
+    title: "What Is RSVP Reading? How Word-by-Word Reading Works | Kairo",
     description:
-      "Use adaptive RSVP reading with your own EPUB, PDF, DOCX and text files. Kairo adds ORP focus, natural pauses, profiles and local progress.",
-    heading: "RSVP reading that respects the shape of a sentence.",
+      "Learn what Rapid Serial Visual Presentation means, how words per minute and punctuation pauses work, and when to switch back to the full page.",
+    heading: "What is RSVP reading?",
     summary:
-      "Kairo is an RSVP-first Android reader for people who want forward momentum without frantic word flashing. Start from the exact point you are reading, then let adaptive timing handle the rhythm.",
-    keywords: ["RSVP reading app", "Android RSVP reader", "speed reading app", "rapid serial visual presentation"],
+      "RSVP stands for Rapid Serial Visual Presentation. Instead of scanning across a page, you read words or short phrases as they appear one after another in a fixed area. You choose the pace.",
+    keywords: ["what is RSVP reading", "rapid serial visual presentation", "word-by-word reading", "RSVP reading guide"],
     sections: [
       {
-        title: "More than a fixed words-per-minute counter",
+        title: "What the WPM setting actually does",
         body:
-          "Kairo adjusts frame timing for punctuation, word length, syllables, clauses, paragraphs and difficult words. That extra breathing room helps prose retain its cadence as the base speed rises.",
+          "Words per minute sets the base pace. At a fixed 300 WPM, a single word would stay on screen for about a fifth of a second. Adaptive RSVP can hold some words or punctuation longer, so the actual pace can vary with the text.",
       },
       {
-        title: "A stable place for your eyes",
+        title: "Why a word might be highlighted",
         body:
-          "Words are positioned around their optimal recognition point, with an optional highlighted pivot and alignment guides. Peripheral context cues can show nearby words without pulling focus away from the reading band.",
+          "Some RSVP readers mark and align a letter inside each word. In Kairo this is optional and is called ORP highlighting. It gives you a visible point to look at while the rest of the word changes.",
       },
       {
-        title: "Begin inside the book, not in a paste box",
+        title: "Try it, then switch back when you need context",
         body:
-          "Import a supported ebook or document, read with full context, tap the word you want, and start RSVP from there. Progress and bookmarks stay connected to the same local book.",
+          "Pick a familiar paragraph and start at a comfortable pace. Pause or replay a phrase if it goes by too quickly. For a diagram, dialogue you want to reread, or an argument you need to compare across paragraphs, return to the full page.",
       },
     ],
-    highlights: ["Adaptive punctuation timing", "ORP focus and guides", "Seven built-in profiles", "Phrase replay and context cues"],
-    related: ["/orp-highlighting/", "/calm-speed-reading-app/", "/android-rsvp-reader/"],
+    highlights: ["One word or short phrase at a time", "Adjustable base pace", "Optional focus point", "Pause, replay or return to the page"],
+    related: ["/android-rsvp-reader/", "/epub-speed-reading-app/", "/orp-highlighting/"],
   },
   {
     path: "/android-rsvp-reader/",
-    navLabel: "Android reader",
-    eyebrow: "One reading flow",
-    title: "Android RSVP Reader for EPUB, PDF, DOCX and More | Kairo",
+    navLabel: "Android RSVP reader",
+    eyebrow: "Free and open source",
+    title: "Android RSVP Reader for EPUB, PDF and DOCX | Kairo",
     description:
-      "Kairo is a native Android reader with a local library, standard reading, RSVP, Bionic Reading, bookmarks, themes and ten supported formats.",
-    heading: "A native Android reader built around focus.",
+      "Get Kairo, a free, open-source RSVP reader for Android. Import DRM-free EPUB, PDF and DOCX files and switch between timed and full-page reading.",
+    heading: "A free, open-source RSVP reader for Android",
     summary:
-      `${siteContent.brand.name} brings your library, normal reading and timed reading into one deliberate workflow. It runs on ${siteContent.release.platform} ${siteContent.release.minimumPlatformVersion} and newer, stores reading state locally and is free to use.`,
-    keywords: ["Android RSVP reader", "Android ebook reader", "focus reading app", "offline reader Android"],
+      `Bring your own books and documents. Read the full page or switch to word-by-word RSVP without copying and pasting your text. Kairo runs on ${siteContent.release.platform} ${siteContent.release.minimumPlatformVersion} and newer, with no account or ads.`,
+    keywords: ["Android RSVP reader", "open-source RSVP app", "Android ebook reader", "offline reading app"],
     sections: [
       {
-        title: "Library, reader and acceleration in one app",
+        title: "Read your own files",
         body:
-          "Browse covers and progress, open a chapter in the standard reader, then move into RSVP or Bionic Reading from your current focus word. You do not need to export text or rebuild your place.",
+          "Import DRM-free EPUB and other ebooks, PDF documents with selectable text, Word files and more. Kairo keeps your books and reading positions in its local library so you can keep reading offline after import.",
       },
       {
-        title: "Designed for Android, down to the controls",
+        title: "Switch between the page and RSVP",
         body:
-          "Kairo uses native Jetpack Compose surfaces for document picking, navigation, themes, brightness, typography and focus options. Flexible Play updates can notify you without interrupting a reading session.",
+          "Use the standard reader for chapter context, images and bookmarks. Open RSVP from your current position when you want text presented word by word, then return to the page without leaving the book.",
       },
       {
-        title: "Private by architecture",
+        title: "Set the pace and the look",
         body:
-          "Imported content, bookmarks, reading positions and preferences are kept in app-private storage. Kairo has no account system, ads or analytics SDKs, and reading works without a Kairo cloud service.",
+          "Adjust words per minute, punctuation pauses, font size and themes to suit the material. Start with a built-in profile and fine-tune it, or leave RSVP off and read normally.",
       },
     ],
-    highlights: [siteContent.release.platformRequirement, "Native Jetpack Compose UI", "Local books and progress", "No account, ads or analytics"],
-    related: ["/rsvp-reading-app/", "/supported-formats/", "/bionic-reading-app/"],
+    highlights: [siteContent.release.platformRequirement, "No account or ads", "Local books and progress", "Standard reader, RSVP and Bionic Reading"],
+    related: ["/epub-speed-reading-app/", "/rsvp-reading-app/", "/supported-formats/"],
   },
   {
     path: "/epub-speed-reading-app/",
     navLabel: "EPUB speed reading",
-    eyebrow: "Books in motion",
-    title: "EPUB Speed Reading App with RSVP and Bionic Modes | Kairo",
+    eyebrow: "Step-by-step guide",
+    title: "How to Speed Read DRM-Free EPUB Books on Android | Kairo",
     description:
-      "Import DRM-free EPUB books on Android, keep chapter context and images, then read faster with adaptive RSVP or Bionic Reading in Kairo.",
-    heading: "Move through EPUB books without losing your place.",
+      "Open a DRM-free EPUB in Kairo for Android, start word-by-word RSVP from your current position, and switch back to the full chapter when you need it.",
+    heading: "How to read a DRM-free EPUB with RSVP on Android",
     summary:
-      "Kairo treats an EPUB as a book, not a disposable stream of pasted words. Covers, chapters, inline images, progress and bookmarks remain part of the experience when you accelerate.",
-    keywords: ["EPUB speed reading app", "EPUB RSVP reader", "Android EPUB reader", "Bionic Reading EPUB"],
+      "You can start with an EPUB you already have. Kairo keeps the chapter and any inline images available in the standard reader while you switch into and out of word-by-word playback.",
+    keywords: ["EPUB speed reading app", "EPUB RSVP reader", "Android EPUB reader", "DRM-free EPUB Android"],
     sections: [
       {
-        title: "Keep the structure of the book",
+        title: "Import the EPUB from your device",
         body:
-          "Kairo extracts available cover art and metadata, follows the EPUB spine, preserves useful chapter boundaries and renders inline images in the standard reader.",
+          "Save a DRM-free .epub file to your device. In Kairo’s library, open the book import option, tap Choose file, and select the EPUB in Android’s file picker. Once it appears in the library, open the book. Store-locked EPUBs are not supported.",
+        image: {
+          src: "/assets/screens/import-2026.webp",
+          alt: "Kairo’s import screen on Android",
+          width: 810,
+          height: 1440,
+        },
       },
       {
-        title: "Start faster reading from any word",
+        title: "Start RSVP at your focus word",
         body:
-          "Tap or recenter the focus word, then launch RSVP or Bionic Reading from that position. When you return, the app keeps the book, chapter and reading state connected.",
+          "In the standard reader, move to the part of the chapter you want to read. Tap the highlighted focus word or use the reader’s play control to start RSVP from that position. Choose a comfortable pace, then adjust it from the playback controls.",
+        image: {
+          src: "/assets/screens/reader-rsvp-dock.webp",
+          alt: "Kairo’s standard reader with the focus word and RSVP play control",
+          width: 1080,
+          height: 1920,
+        },
       },
       {
-        title: "Tune the experience, not the source file",
+        title: "Switch back to the full chapter",
         body:
-          "Reader themes, text brightness, font size, RSVP profiles and focus controls are reusable preferences. You can change the rhythm without modifying or uploading your EPUB.",
+          "Press and hold the RSVP screen to exit back to the standard reader. You can see the surrounding paragraphs and any inline illustrations again, without reimporting the book or finding the chapter from scratch.",
+        image: {
+          src: "/assets/screens/rsvp-2026.webp",
+          alt: "Kairo’s RSVP player with word-by-word text and playback controls",
+          width: 810,
+          height: 1440,
+        },
       },
     ],
-    highlights: ["DRM-free EPUB import", "Chapter and image support", "Reader-to-RSVP handoff", "Local bookmarks and progress"],
-    related: ["/supported-formats/", "/rsvp-reading-app/", "/bionic-reading-app/"],
+    installAfterSections: true,
+    highlights: ["DRM-free EPUB files", "Start from the current focus word", "Switch back to the full page", "Local bookmarks and progress"],
+    related: ["/android-rsvp-reader/", "/rsvp-reading-app/", "/supported-formats/"],
   },
   {
     path: "/orp-highlighting/",
