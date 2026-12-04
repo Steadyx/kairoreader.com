@@ -1,4 +1,4 @@
-name: Read-only VPS deployment diagnostics
+name: Release the stale Kairo deployment slot
 
 on:
   push:
@@ -7,13 +7,14 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Inspect deploy processes and container status without changes
+      - name: Verify the old site is running and no recent deploy process is active
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_PORT: ${{ secrets.VPS_PORT }}
@@ -51,4 +52,24 @@ jobs:
               output='Unable to query container state within 8 seconds'
             printf '%s\n' "${output:-No matching container returned}"
           fi
+          case "$output" in
+            Up*) ;;
+            *) echo 'Live container is not confirmed up; stop here.'; exit 1 ;;
+          esac
+          if ! ps -eo etimes,comm | awk '$1 < 7200 && $2 ~ /^(nerdctl|buildctl|deploy\.sh|npm|tar|apt-get|dpkg)$/ {busy=1} END {exit busy}'; then
+            echo 'A recent deployment-related process is present; refusing to cancel.'
+            exit 1
+          fi
           DIAGNOSTICS
+      - name: Cancel only the confirmed stale run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api 'repos/Steadyx/kairoreader.com/branches/main' --jq '.commit.sha')" = b677707e11631c64d4f93b5f75c8254c46b00fb6
+          old='repos/Steadyx/kairoreader.com/actions/runs/47328647513'
+          next='repos/Steadyx/kairoreader.com/actions/runs/47333650857'
+          test "$(gh api "$old" --jq '.name+":"+ .head_branch+":"+ .head_sha+":"+ .status')" = 'Deploy:main:3058c1e0facf48ba69e99370347134e190c13fdd:in_progress'
+          test "$(gh api "$next" --jq '.name+":"+ .head_branch+":"+ .head_sha+":"+ .status')" = 'Deploy:main:b677707e11631c64d4f93b5f75c8254c46b00fb6:pending'
+          gh api --method POST "$old/cancel" --silent
+          echo 'Normal cancellation requested for the verified stale job.'
