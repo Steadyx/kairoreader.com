@@ -1,31 +1,25 @@
 import { For } from "solid-js";
 import { homeContent } from "../../content/home";
 import { Icon } from "../ui/Icon";
-import { SectionHeading } from "../ui/SectionHeading";
 
 export function FormatsSection() {
   const content = homeContent.formats;
 
   return (
-    <section id="formats" class="formats-section section-pad">
-      <div class="content-wrap">
-        <div class="formats-head">
-          <SectionHeading content={content.heading} />
-          <a class="text-link" href={content.detailsAction.href}>
-            {content.detailsAction.label} <Icon name={content.detailsAction.icon} />
-          </a>
-        </div>
-        <div class="format-grid">
+    <section id="formats" class="content-wrap split section-pad">
+      <div>
+        <h2>{content.title}</h2>
+        <p>{content.body}</p>
+        <a class="text-link" href={content.detailsAction.href}>
+          {content.detailsAction.label} <Icon name={content.detailsAction.icon} />
+        </a>
+      </div>
+      <div>
+        <dl>
           <For each={content.items}>
-            {(item, index) => (
-              <div class="format-card">
-                <span>{String(index() + 1).padStart(2, "0")}</span>
-                <strong>{item.name}</strong>
-                <small>{item.category}</small>
-              </div>
-            )}
+            {(item) => <div><dt>{item.category}</dt><dd>{item.names}</dd></div>}
           </For>
-        </div>
+        </dl>
         <p class="format-note">{content.note}</p>
       </div>
     </section>

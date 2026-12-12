@@ -1,3 +1,4 @@
+import { Icon } from "../ui/Icon";
 import { For } from "solid-js";
 import { hrefForLocation, siteContent } from "../../content/site";
 
@@ -10,7 +11,7 @@ export function Footer(props: { isHome: boolean }) {
       <div class="content-wrap footer-grid">
         <div>
           <a class="brand" href="/">
-            <img src={brand.icon.src} width={brand.icon.width} height={brand.icon.height} alt={brand.icon.alt} />
+            <Icon name="pages" />
             <span>{brand.name}</span>
           </a>
           <p>{brand.tagline}</p>

@@ -26,6 +26,12 @@ npm run serve
 
 The build is prerendered into `dist/index.html` so the landing-page copy, headings, and structured data are present without waiting for client-side JavaScript.
 
+## Cover artwork
+
+The desktop illustration lives in `assets/plates/lake.png`. After changing it, run `npm run artwork:lake` with ImageMagick and `avifenc` installed. Commit the updated `src/artwork/lake.avif` alongside the original. The mobile layout has its own portrait illustration in `src/artwork/lake-mobile.avif`.
+
+Normal builds use the checked-in AVIF files and need no image tools. The source PNG stays out of `dist/`.
+
 ## Colima + containerd + nerdctl
 
 The container path is for a production-style static preview. It builds the site and serves `dist/` with Caddy, so it does not hot reload when you edit source files. Use `npm run up` while actively working on the page.

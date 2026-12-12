@@ -1,28 +1,33 @@
 import { For, createSignal } from "solid-js";
 import { homeContent } from "../../content/home";
+import { PhoneFrame } from "../ui/PhoneFrame";
+import { Icon } from "../ui/Icon";
 
 export function GallerySection() {
-  const [selected, setSelected] = createSignal(0);
   const content = homeContent.gallery;
-  const screens = content.items;
+  const [selected, setSelected] = createSignal(0);
+  const active = () => content.items[selected()];
+
   return (
     <section class="gallery-section section-pad" aria-labelledby="gallery-title">
       <div class="content-wrap gallery-layout">
-        <div class="gallery-copy">
-          <p class="eyebrow">{content.eyebrow}</p>
+        <div>
           <h2 id="gallery-title">{content.title}</h2>
-          <p class="gallery-description">{content.body}</p>
-          <div class="gallery-choices" aria-label="Choose an app preview">
-            <For each={screens}>{(screen, index) => (
+          <div class="gallery-choices" role="group" aria-label={content.label}>
+            <For each={content.items}>{(screen, index) => (
               <button type="button" aria-pressed={selected() === index()} aria-controls="gallery-preview" onClick={() => setSelected(index())}>
-                <span class="gallery-index">0{index() + 1}</span><span>{screen.caption}</span><span aria-hidden="true">↗</span>
+                {screen.caption}
+                <Icon name="arrow" />
               </button>
             )}</For>
           </div>
+          <select aria-label={content.label} value={selected()} onChange={(event) => setSelected(event.currentTarget.selectedIndex)}>
+            <For each={content.items}>{(screen, index) => <option value={index()}>{screen.caption}</option>}</For>
+          </select>
         </div>
         <figure class="gallery-preview" id="gallery-preview" aria-live="polite">
-          <img src={screens[selected()].image.src} width="810" height="1440" alt={screens[selected()].image.alt} loading="lazy" />
-          <figcaption>{screens[selected()].description}</figcaption>
+          <PhoneFrame image={active().image} />
+          <figcaption>{active().description}</figcaption>
         </figure>
       </div>
     </section>

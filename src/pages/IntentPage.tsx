@@ -29,7 +29,6 @@ export function IntentPage(props: { page: SeoPage }) {
           <a class="back-link" href={content.backAction.href}>
             <Icon name={content.backAction.icon} /> {content.backAction.label}
           </a>
-          <p class="eyebrow">{props.page.eyebrow}</p>
           <h1>{props.page.heading}</h1>
           <p class="article-summary">{props.page.summary}</p>
           <div class="article-actions">
@@ -43,9 +42,8 @@ export function IntentPage(props: { page: SeoPage }) {
           </ul>
           <div class="article-sections">
             <For each={props.page.sections}>
-              {(section, index) => (
+              {(section) => (
                 <section>
-                  <span>{String(index() + 1).padStart(2, "0")}</span>
                   <div>
                     <h2>{section.title}</h2>
                     <p>{section.body}</p>
@@ -73,7 +71,7 @@ export function IntentPage(props: { page: SeoPage }) {
             </div>
           </Show>
           <aside class="related-card">
-            <p class="eyebrow">{content.relatedEyebrow}</p>
+            <p class="related-title">{content.relatedEyebrow}</p>
             <div>
               <For each={props.page.related}>
                 {(path) => {

@@ -34,7 +34,7 @@ function App(props: { initialPath?: string } = {}) {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
       "content",
-      nextTheme === "dark" ? "#15191f" : "#f6f3ec",
+      nextTheme === "dark" ? "#091b32" : "#fff4e4",
     );
   });
 
@@ -71,8 +71,6 @@ function App(props: { initialPath?: string } = {}) {
       const url = new URL(anchor.href);
       if (url.origin === window.location.origin) {
         if (url.pathname === window.location.pathname && url.hash) {
-          event.preventDefault();
-          scrollToRouteTarget(url.hash);
           setMenuOpen(false);
           return;
         }

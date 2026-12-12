@@ -1,4 +1,4 @@
-import type { IconName, ImageContent, LinkContent } from "./types";
+import type { ImageContent, LinkContent } from "./types";
 
 export type SiteContent = {
   origin: string;
@@ -18,12 +18,13 @@ export type SiteContent = {
   };
   contactEmail: string;
   actions: {
-    getKairo: LinkContent & { platformLabel: string; headerLabel: string; icon: IconName };
+    getKairo: LinkContent & { badge: ImageContent };
     support: LinkContent;
     repository: LinkContent;
   };
   header: {
     navigationAriaLabel: string;
+    repositoryLabel: string;
     links: readonly LinkContent[];
     themeToggleLabel: { light: string; dark: string };
     menuLabel: { open: string; close: string };
@@ -84,11 +85,8 @@ export const siteContent = {
   actions: {
     getKairo: {
       label: "Google Play",
-      platformLabel: "Get it on",
-      headerLabel: "Get Kairo",
       href: playStoreUrl,
-      ariaLabel: "Get Kairo on Google Play",
-      icon: "play",
+      badge: { src: "/assets/google-play.png", alt: "Get Kairo on Google Play", width: 646, height: 250 },
       external: true,
     },
     support: {
@@ -106,13 +104,12 @@ export const siteContent = {
   },
   header: {
     navigationAriaLabel: "Primary navigation",
+    repositoryLabel: "GitHub",
     links: [
-      { label: "Experience", href: "#experience", hrefFromPage: "/#experience" },
+      { label: "Reading modes", href: "#experience", hrefFromPage: "/#experience" },
       { label: "Formats", href: "#formats", hrefFromPage: "/#formats" },
       { label: "Privacy", href: "#privacy", hrefFromPage: "/#privacy" },
       { label: "FAQ", href: "#faq", hrefFromPage: "/#faq" },
-      { label: "Open source", href: githubUrl, external: true },
-      { label: "Support", href: coffeeUrl, external: true },
     ],
     themeToggleLabel: {
       light: "Use light theme",
@@ -128,7 +125,7 @@ export const siteContent = {
       {
         title: "Explore",
         links: [
-          { label: "Experience", href: "#experience", hrefFromPage: "/#experience" },
+          { label: "Reading modes", href: "#experience", hrefFromPage: "/#experience" },
           { label: "Formats", href: "#formats", hrefFromPage: "/#formats" },
           { label: "FAQ", href: "#faq", hrefFromPage: "/#faq" },
         ],

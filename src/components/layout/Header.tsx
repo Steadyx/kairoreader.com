@@ -13,52 +13,53 @@ type HeaderProps = {
 export function Header(props: HeaderProps) {
   const content = siteContent.header;
   const brand = siteContent.brand;
-  const getKairo = siteContent.actions.getKairo;
+  let menuButton!: HTMLButtonElement;
 
   return (
-    <header class="site-header">
+    <header
+      class="site-header"
+      classList={{ "over-lake": props.isHome }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && props.menuOpen) {
+          props.onToggleMenu();
+          menuButton.focus();
+        }
+      }}
+      onFocusOut={(event) => {
+        if (props.menuOpen && !event.currentTarget.contains(event.relatedTarget as Node)) props.onToggleMenu();
+      }}
+    >
       <div class="nav-wrap">
         <a class="brand" href="/" aria-label={brand.homeAriaLabel}>
-          <img src={brand.icon.src} width={brand.icon.width} height={brand.icon.height} alt={brand.icon.alt} />
-          <span>{brand.name}</span>
-          <span class="version-pill">{siteContent.release.badge}</span>
+          <Icon name="pages" /> {brand.name}
         </a>
-        <nav classList={{ "nav-links": true, open: props.menuOpen }} aria-label={content.navigationAriaLabel}>
+        <button
+          class="icon-button theme-button"
+          type="button"
+          onClick={props.onToggleTheme}
+          aria-label={props.isDark ? content.themeToggleLabel.light : content.themeToggleLabel.dark}
+        >
+          <Icon name={props.isDark ? "sun" : "moon"} />
+        </button>
+        <button
+          ref={menuButton}
+          class="icon-button menu-button"
+          type="button"
+          onClick={props.onToggleMenu}
+          aria-expanded={props.menuOpen}
+          aria-controls="navigation"
+          aria-label={props.menuOpen ? content.menuLabel.close : content.menuLabel.open}
+        >
+          <Icon name={props.menuOpen ? "x" : "menu"} />
+        </button>
+        <nav id="navigation" classList={{ "nav-links": true, open: props.menuOpen }} aria-label={content.navigationAriaLabel}>
           <For each={content.links}>
-            {(link) => (
-              <a
-                href={hrefForLocation(link, props.isHome)}
-                target={"external" in link && link.external ? "_blank" : undefined}
-                rel={"external" in link && link.external ? "noreferrer" : undefined}
-              >
-                {link.label}
-              </a>
-            )}
+            {(link) => <a href={hrefForLocation(link, props.isHome)}>{link.label}</a>}
           </For>
-          <a class="nav-play" href={getKairo.href} target="_blank" rel="noreferrer">
-            {getKairo.headerLabel}
-            <Icon name="arrow" />
+          <a class="nav-github" href={siteContent.actions.repository.href} target="_blank" rel="noreferrer">
+            <Icon name="github" /> {content.repositoryLabel}
           </a>
         </nav>
-        <div class="nav-actions">
-          <button
-            class="icon-button"
-            type="button"
-            onClick={props.onToggleTheme}
-            aria-label={props.isDark ? content.themeToggleLabel.light : content.themeToggleLabel.dark}
-          >
-            <Icon name={props.isDark ? "sun" : "moon"} />
-          </button>
-          <button
-            class="icon-button menu-button"
-            type="button"
-            onClick={props.onToggleMenu}
-            aria-expanded={props.menuOpen}
-            aria-label={props.menuOpen ? content.menuLabel.close : content.menuLabel.open}
-          >
-            <Icon name={props.menuOpen ? "x" : "menu"} />
-          </button>
-        </div>
       </div>
     </header>
   );

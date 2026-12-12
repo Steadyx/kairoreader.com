@@ -1,386 +1,177 @@
 import { siteContent } from "./site";
-import type { BionicSampleContent, IconName, ImageContent, LinkContent, SectionHeadingContent } from "./types";
+import type { ImageContent, LinkContent } from "./types";
 
 export type ReadingModeContent = {
-  number: string;
   variant: "reader" | "rsvp" | "bionic";
-  eyebrow: string;
-  title: string;
-  body: string;
-  visual:
-    | { kind: "phone"; image: ImageContent }
-    | ({ kind: "bionic" } & BionicSampleContent);
-};
-
-type ThemeSwatch = "lightTheme" | "sepiaTheme" | "darkTheme" | "nordTheme" | "cyberTheme" | "forestTheme";
-
-export type FeatureContent = {
-  variant: "focus" | "theme" | "bookmarks" | "context";
-  eyebrow: string;
-  title: string;
-  body?: string;
-  visual:
-    | { kind: "icon"; icon: IconName }
-    | { kind: "swatches"; ariaLabel: string; swatches: readonly ThemeSwatch[] }
-    | {
-        kind: "orp";
-        previous: string;
-        word: { beforePivot: string; pivot: string; afterPivot: string };
-        next: string;
-      };
+  name: string;
+  description: string;
 };
 
 export type HomePageContent = {
-  hero: {
-    announcement: string;
-    title: { text: string; emphasis: string };
-    lede: string;
-    actions: { learnMore: LinkContent; support: LinkContent };
-    proofAriaLabel: string;
-    proofItems: readonly { icon: IconName; label: string }[];
-    visualAriaLabel: string;
-    screenshots: readonly { position: "back" | "middle" | "front"; image: ImageContent }[];
-    formatNote: { label: string; value: string };
-    localNote: { icon: IconName; title: string; body: string };
-    scrollCue: string;
-    principlesAriaLabel: string;
-    principles: readonly string[];
-  };
+  hero: { title: string; lede: string; screen: ImageContent };
   experience: {
-    heading: SectionHeadingContent;
-    modes: readonly ReadingModeContent[];
-  };
-  formats: {
-    heading: SectionHeadingContent;
-    detailsAction: LinkContent;
-    items: readonly { name: string; category: string }[];
-    note: string;
-  };
-  tuning: {
-    eyebrow: string;
     title: string;
-    body: string;
-    profilesAriaLabel: string;
-    profiles: readonly string[];
-    image: ImageContent;
-    callouts: readonly { label: string; value: string }[];
-  };
-  features: {
-    heading: SectionHeadingContent;
-    items: readonly FeatureContent[];
+    modes: readonly ReadingModeContent[];
+    sample: string;
+    source: string;
+    play: string;
+    pause: string;
+    replay: string;
   };
   gallery: {
-    eyebrow: string;
     title: string;
-    body: string;
+    label: string;
     items: readonly { caption: string; description: string; image: ImageContent }[];
   };
+  formats: {
+    title: string;
+    body: string;
+    detailsAction: LinkContent;
+    items: readonly { category: string; names: string }[];
+    note: string;
+  };
   privacy: {
-    icon: IconName;
-    eyebrow: string;
     title: string;
     paragraphs: readonly string[];
     action: LinkContent;
   };
   openSource: {
-    eyebrow: string;
     title: string;
     body: string;
     actions: readonly LinkContent[];
   };
   faq: {
-    eyebrow: string;
     title: string;
     contactPrompt: string;
     contactLabel: string;
     contactHref: string;
     items: readonly { question: string; answer: string }[];
   };
-  coverage: {
-    eyebrow: string;
-    title: string;
-    body: string;
-  };
-  finalCta: {
-    image: ImageContent;
-    eyebrow: string;
-    title: string;
-    body: string;
-  };
+  coverage: { title: string };
+  finalCta: { title: string; body: string };
+};
+
+const reader = {
+  src: "/assets/screens/linen-2026.webp",
+  alt: "Alice’s Adventures in Wonderland in Kairo’s linen reading theme",
+  width: 810,
+  height: 1440,
 };
 
 export const homeContent = {
   hero: {
-    announcement: `${siteContent.brand.name} ${siteContent.release.badge} · Free on ${siteContent.release.platform}`,
-    title: {
-      text: "A little more space to",
-      emphasis: "read.",
-    },
-    lede:
-      "Free, open-source RSVP reader for Android. Open your own EPUBs, PDFs and documents, then switch between the full page and word-by-word reading.",
-    actions: {
-      learnMore: { label: "See how it works", href: "#experience", icon: "arrow" },
-      support: { ...siteContent.actions.support, label: "Buy me a coffee" },
-    },
-    proofAriaLabel: "Kairo highlights",
-    proofItems: [
-      { icon: "check", label: "Free to use" },
-      { icon: "shield", label: "Local-first" },
-      { icon: "github", label: "Open source" },
-    ],
-    visualAriaLabel: "Kairo app screenshots",
-    screenshots: [
-      {
-        position: "back",
-        image: {
-          src: "/assets/screens/library-2026.webp",
-          alt: "Kairo library with imported books, progress and bookmarks",
-          width: 810,
-          height: 1440,
-        },
-      },
-      {
-        position: "middle",
-        image: {
-          src: "/assets/screens/linen-2026.webp",
-          alt: "Kairo reader in the warm linen theme",
-          width: 810,
-          height: 1440,
-        },
-      },
-      {
-        position: "front",
-        image: {
-          src: "/assets/screens/rsvp-2026.webp",
-          alt: "Kairo RSVP screen with a focused word and playback controls",
-          width: 810,
-          height: 1440,
-        },
-      },
-    ],
-    formatNote: {
-      label: "Bring your own files",
-      value: "EPUB · PDF · DOCX + more",
-    },
-    localNote: {
-      icon: "shield",
-      title: "Stays yours",
-      body: "Local books & progress",
-    },
-    scrollCue: "Scroll to explore",
-    principlesAriaLabel: "Kairo design principles",
-    principles: ["Speed without chaos.", "Focus without clutter.", "Your library without the cloud."],
+    title: "Get lost in a good book.",
+    lede: "A free Android reader for your ebooks and documents. Read page by page or one word at a time.",
+    screen: { ...reader, src: "/assets/screens/linen-preview.webp", width: 540, height: 960 },
   },
   experience: {
-    heading: {
-      eyebrow: "One continuous reading flow",
-      title: "Find your reading rhythm.",
-      body:
-        "Kairo keeps the library, the page and your accelerated reading modes connected. Pick the experience that fits the next passage.",
-    },
+    title: "Three ways to read.",
     modes: [
       {
-        number: "01",
         variant: "reader",
-        eyebrow: "Reader",
-        title: "Stay with the whole page.",
-        body: "Scrollable chapters, inline images, table of contents, bookmarks, progress and a movable focus word.",
-        visual: {
-          kind: "phone",
-          image: {
-            src: "/assets/screens/linen-2026.webp",
-            alt: "Alice’s Adventures in Wonderland in Kairo’s warm linen reading theme",
-            width: 810,
-            height: 1440,
-          },
-        },
+        name: "Reader",
+        description: "Scroll through a chapter at your own pace, with illustrations and bookmarks in place. Switch modes without losing your line.",
       },
       {
-        number: "02",
         variant: "rsvp",
-        eyebrow: "Adaptive RSVP",
-        title: "Give every word one clear place.",
-        body: "ORP alignment and timing shaped by punctuation, length, syllables, clauses and readability.",
-        visual: {
-          kind: "phone",
-          image: {
-            src: "/assets/screens/rsvp-2026.webp",
-            alt: "Kairo RSVP mode with a focused word and surrounding sentence context",
-            width: 810,
-            height: 1440,
-          },
+        name: "Adaptive RSVP",
+        description: "Keep your eyes in one place as words pass by. Kairo adjusts the timing for punctuation, syllables and longer words. Try this short example.",
+      },
+      {
+        variant: "bionic",
+        name: "Bionic Reading",
+        description: "Read several words together, with the start of each word in bold. In Kairo, these groups advance at your chosen pace.",
+      },
+    ],
+    sample: "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.",
+    source: "Alice’s Adventures in Wonderland, Lewis Carroll",
+    play: "Play sample",
+    pause: "Pause",
+    replay: "Replay",
+  },
+  gallery: {
+    title: "Inside Kairo",
+    label: "Choose an app screen",
+    items: [
+      {
+        caption: "Library",
+        description: "Pick up where you left off. Kairo keeps your books, progress and bookmarks together on your device.",
+        image: {
+          src: "/assets/screens/library-2026.webp",
+          alt: "The Kairo library showing a book and its reading progress",
+          width: 810,
+          height: 1440,
         },
       },
       {
-        number: "03",
-        variant: "bionic",
-        eyebrow: "Bionic Reading",
-        title: "Move in larger, focused pieces.",
-        body: "Timed text chunks with emphasised beginnings give you momentum while keeping more sentence context in view.",
-        visual: {
-          kind: "bionic",
-          ariaLabel: "Example of Bionic Reading with emphasised word beginnings",
-          words: ["Reading", "should", "feel", "intentional.", "Context", "creates", "momentum."],
-          controls: { previous: "‹", next: "›", playIcon: "play" },
+        caption: "Reader",
+        description: "Jump to a chapter, scroll through the page or tap a word to start reading from there.",
+        image: reader,
+      },
+      {
+        caption: "Word focus",
+        description: "Align each word around a highlighted letter. Optional cues show the words just before and after it.",
+        image: {
+          src: "/assets/screens/rsvp-2026.webp",
+          alt: "Kairo’s RSVP screen with the surrounding sentence and playback controls",
+          width: 810,
+          height: 1440,
+        },
+      },
+      {
+        caption: "Pace and focus",
+        description: "Start with Balanced, Chill, Narrative, Focus, Flow, Sprint or Study. Fine-tune the timing or let Focus mode pause notifications with your permission.",
+        image: {
+          src: "/assets/screens/speed-2026.webp",
+          alt: "Quick settings for reading speed, text size and Focus mode",
+          width: 810,
+          height: 1440,
+        },
+      },
+      {
+        caption: "Themes and type",
+        description: "Choose from six reader themes. Adjust the font, size and brightness to suit the light around you.",
+        image: {
+          src: "/assets/screens/themes-2026.webp",
+          alt: "Reader settings with the Linen theme selected",
+          width: 810,
+          height: 1440,
+        },
+      },
+      {
+        caption: "Bookmarks",
+        description: "Save a passage, search inside a book or open the table of contents without leaving the reader.",
+        image: {
+          src: "/assets/screens/tools-2026.webp",
+          alt: "Search, bookmarks and chapter tools over the current page",
+          width: 810,
+          height: 1440,
+        },
+      },
+      {
+        caption: "Import",
+        description: "Choose a file from Android storage. Kairo identifies the format and adds the book to your local library.",
+        image: {
+          src: "/assets/screens/import-2026.webp",
+          alt: "Kairo’s file chooser with supported book and document formats",
+          width: 810,
+          height: 1440,
         },
       },
     ],
   },
   formats: {
-    heading: {
-      eyebrow: `${siteContent.brand.name} ${siteContent.release.badge} format support`,
-      title: "A home for your whole reading list.",
-      body:
-        "Choose a supported file from Android storage. Kairo detects it automatically, builds a local library entry and opens the same focused reading toolkit.",
-    },
-    detailsAction: { label: "Format details and limitations", href: "/supported-formats/", icon: "arrow" },
+    title: "Bring your own books.",
+    body: "Open the DRM-free ebooks and documents you already have on your Android device.",
+    detailsAction: { label: "See all format details", href: "/supported-formats/", icon: "arrow" },
     items: [
-      { name: "EPUB", category: "Ebook" },
-      { name: "MOBI", category: "Ebook" },
-      { name: "PRC", category: "Ebook" },
-      { name: "AZW", category: "Ebook" },
-      { name: "FB2", category: "Ebook" },
-      { name: "PDF", category: "Document" },
-      { name: "DOCX", category: "Document" },
-      { name: "TXT", category: "Text" },
-      { name: "Markdown", category: "Text" },
-      { name: "HTML", category: "Text" },
+      { category: "Ebooks", names: "EPUB, MOBI, PRC, AZW, FB2, FB2.ZIP" },
+      { category: "Documents", names: "PDF, DOCX" },
+      { category: "Text and web", names: "TXT, Markdown, HTML, HTM" },
     ],
-    note: "DRM-free files only. PDFs require selectable text; image-only and scanned PDFs are not supported yet.",
-  },
-  tuning: {
-    eyebrow: "Power when you want it",
-    title: "Make yourself comfortable.",
-    body:
-      "Start with a profile, press play and read. When you want finer control, Kairo exposes the pacing, typography, brightness and focus settings that actually change how a session feels.",
-    profilesAriaLabel: "Built-in RSVP profiles",
-    profiles: ["Balanced", "Chill", "Narrative", "Focus", "Flow", "Sprint", "Study"],
-    image: {
-      src: "/assets/screens/speed-2026.webp",
-      alt: "Kairo RSVP settings with profile and timing controls",
-      width: 810,
-      height: 1440,
-    },
-    callouts: [
-      { label: "Estimated pace", value: "811 WPM" },
-      { label: "Controls", value: "Rhythm · readability · display" },
-    ],
-  },
-  features: {
-    heading: {
-      eyebrow: "Designed around attention",
-      title: "Everything that helps. Nothing that performs for attention.",
-      body: "The details are quiet, but they are not shallow.",
-    },
-    items: [
-      {
-        variant: "focus",
-        eyebrow: "Focus mode",
-        title: "Hide the chrome. Pause the noise.",
-        body: "Use a full-screen reader and optionally engage Android Do Not Disturb during focused sessions.",
-        visual: { kind: "icon", icon: "focus" },
-      },
-      {
-        variant: "theme",
-        eyebrow: "Six reader themes",
-        title: "Find a softer kind of contrast.",
-        visual: {
-          kind: "swatches",
-          ariaLabel: "Light, Sepia, Dark, Nord, Cyberpunk and Forest themes",
-          swatches: ["lightTheme", "sepiaTheme", "darkTheme", "nordTheme", "cyberTheme", "forestTheme"],
-        },
-      },
-      {
-        variant: "bookmarks",
-        eyebrow: "Reading state",
-        title: "Your place, saved locally.",
-        body: "Books, bookmarks, completion, progress and preferences stay connected on your device.",
-        visual: { kind: "icon", icon: "book" },
-      },
-      {
-        variant: "context",
-        eyebrow: "Context assist",
-        title: "More context, without leaving the focal band.",
-        body: "Optional previous and upcoming word cues soften the edges of single-focus RSVP.",
-        visual: {
-          kind: "orp",
-          previous: "prev",
-          word: { beforePivot: "mome", pivot: "n", afterPivot: "tum" },
-          next: "next",
-        },
-      },
-    ],
-  },
-  gallery: {
-    eyebrow: "Inside Kairo",
-    title: "A reading interface that gets out of the way.",
-    body: "From your first import to the last page. Explore the little details that make Kairo feel like your own reading space.",
-    items: [
-      {
-            "caption": "Your library",
-            "description": "All your books, with a place for every next chapter.",
-            "image": {
-                  "src": "/assets/screens/library-2026.webp",
-                  "alt": "Kairo: Your library",
-                  "width": 810,
-                  "height": 1440
-            }
-      },
-      {
-            "caption": "The reading room",
-            "description": "Warm linen, comfortable type, and room to lose yourself in a book.",
-            "image": {
-                  "src": "/assets/screens/linen-2026.webp",
-                  "alt": "Kairo: The reading room",
-                  "width": 810,
-                  "height": 1440
-            }
-      },
-      {
-            "caption": "Find your focus",
-            "description": "One focal point. Your own pace. The surrounding words, still in reach.",
-            "image": {
-                  "src": "/assets/screens/rsvp-2026.webp",
-                  "alt": "Kairo: Find your focus",
-                  "width": 810,
-                  "height": 1440
-            }
-      },
-      {
-            "caption": "Make it yours",
-            "description": "Tune the type, colours, and brightness to the way you like to read.",
-            "image": {
-                  "src": "/assets/screens/themes-2026.webp",
-                  "alt": "Kairo: Make it yours",
-                  "width": 810,
-                  "height": 1440
-            }
-      },
-      {
-            "caption": "Keep your place",
-            "description": "Bookmarks and reading tools, always close at hand.",
-            "image": {
-                  "src": "/assets/screens/tools-2026.webp",
-                  "alt": "Kairo: Keep your place",
-                  "width": 810,
-                  "height": 1440
-            }
-      },
-      {
-            "caption": "Bring your books",
-            "description": "Start with the ebooks and documents you already own.",
-            "image": {
-                  "src": "/assets/screens/import-2026.webp",
-                  "alt": "Kairo: Bring your books",
-                  "width": 810,
-                  "height": 1440
-            }
-      }
-],
+    note: "PDFs need selectable text. Scans and image-only PDFs aren’t supported.",
   },
   privacy: {
-    icon: "shield",
-    eyebrow: "Local-first by design",
     title: "Your books are not our business.",
     paragraphs: [
       "Kairo has no account system, ads or analytics SDKs. Imported files, extracted content, progress, bookmarks and preferences stay in app-private storage.",
@@ -389,16 +180,14 @@ export const homeContent = {
     action: { label: "Read the privacy policy", href: "/privacy-policy/", icon: "arrow" },
   },
   openSource: {
-    eyebrow: "Free and open source",
-    title: "Built in the open. Shaped by readers.",
+    title: "Free and open source.",
     body:
-      "Inspect the code, report an issue or help make focused reading better. Kairo is a native Kotlin and Jetpack Compose project on GitHub.",
+      "Kairo is built with Kotlin and Jetpack Compose. Browse the code, report an issue or support development.",
     actions: [siteContent.actions.repository, siteContent.actions.support],
   },
   faq: {
-    eyebrow: "Questions, answered",
-    title: "Everything you need before the first page.",
-    contactPrompt: "Still wondering about a file or feature? Email",
+    title: "Common questions",
+    contactPrompt: "Have another question? Email",
     contactLabel: siteContent.contactEmail,
     contactHref: `mailto:${siteContent.contactEmail}`,
     items: [
@@ -433,20 +222,10 @@ export const homeContent = {
       },
     ],
   },
-  coverage: {
-    eyebrow: "Reading guides",
-    title: "Go deeper into the way Kairo reads.",
-    body: `Clear, focused guides to the formats and reading modes available in ${siteContent.brand.name} ${siteContent.release.badge}.`,
-  },
+  coverage: { title: "Reading guides" },
   finalCta: {
-    image: {
-      ...siteContent.brand.icon,
-      width: 88,
-      height: 88,
-    },
-    eyebrow: "Your next chapter, in motion",
-    title: "Read differently.",
-    body: `${siteContent.brand.name} is free on ${siteContent.release.platform} ${siteContent.release.minimumPlatformVersion} and newer.`,
+    title: "Open your next book.",
+    body: `Free on ${siteContent.release.platformRequirement}. No account needed.`,
   },
 } satisfies HomePageContent;
 

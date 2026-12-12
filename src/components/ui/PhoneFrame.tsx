@@ -1,16 +1,15 @@
 import type { ImageContent } from "../../content/types";
 
-export function PhoneFrame(props: { image: ImageContent; class?: string }) {
+export function PhoneFrame(props: { image: ImageContent; eager?: boolean }) {
   return (
-    <figure class={`phone-frame ${props.class ?? ""}`.trim()}>
-      <span class="phone-speaker" aria-hidden="true" />
+    <div class="phone-frame">
       <img
         src={props.image.src}
         width={props.image.width}
         height={props.image.height}
         alt={props.image.alt}
-        loading={props.class?.includes("hero-phone") ? "eager" : "lazy"}
+        loading={props.eager ? "eager" : "lazy"}
       />
-    </figure>
+    </div>
   );
 }

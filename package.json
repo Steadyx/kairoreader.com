@@ -13,6 +13,7 @@
     "status": "node scripts/kairo.mjs status",
     "dev": "vite --host 0.0.0.0 --port 5173",
     "typecheck": "tsc --noEmit",
+    "artwork:lake": "magick assets/plates/lake.png -resize 1600x1000 -depth 8 -strip png:- | avifenc -s 5 -q 48 --cicp 1/13/6 -y 420 --stdin --input-format png src/artwork/lake.avif",
     "build": "vite build && vite build --config vite.prerender.config.ts && node scripts/prerender.mjs",
     "audit:dependencies": "npm audit --audit-level=high",
     "audit:seo": "node scripts/audit-seo.mjs",

@@ -7,6 +7,8 @@ export type IconName =
   | "github"
   | "menu"
   | "moon"
+  | "pause"
+  | "pages"
   | "play"
   | "shield"
   | "sun"
@@ -29,23 +31,7 @@ export type LinkContent = {
   external?: boolean;
 };
 
-export type SectionHeadingContent = {
-  eyebrow: string;
-  title: string;
-  body: string;
-};
-
 export type NumberedContentItem = {
   title: string;
   body: string;
-};
-
-export type BionicSampleContent = {
-  ariaLabel: string;
-  words: readonly string[];
-  controls: {
-    previous: string;
-    next: string;
-    playIcon: IconName;
-  };
 };

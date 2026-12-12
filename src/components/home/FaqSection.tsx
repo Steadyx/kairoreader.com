@@ -6,9 +6,8 @@ export function FaqSection() {
 
   return (
     <section id="faq" class="faq-section section-pad">
-      <div class="content-wrap faq-grid">
+      <div class="content-wrap split">
         <div class="faq-intro">
-          <p class="eyebrow">{content.eyebrow}</p>
           <h2>{content.title}</h2>
           <p>
             {content.contactPrompt}{" "}
