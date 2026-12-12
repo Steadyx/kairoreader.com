@@ -355,6 +355,34 @@ details p { padding: 0 2rem 1.4rem 0; }
 .footer-links a, .footer-bottom { color: var(--body); font-size: 0.95rem; }
 .footer-bottom { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.25rem; }
 
+/* Movement follows the section, with a still composition as the fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .play-button, .gallery-choices svg { transition: transform 220ms ease-out; }
+  .play-button:hover { transform: translateY(-3px); }
+  .gallery-choices button:hover svg { transform: translateX(4px); }
+  @supports (animation-timeline: view()) {
+    .landscape {
+      animation: lake-depth linear both;
+      animation-timeline: --cover;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    .gallery-preview .phone-frame {
+      animation: page-depth linear both;
+      animation-timeline: --screens;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes lake-depth {
+  to { transform: translateY(4%) scale(1.07); }
+}
+@keyframes page-depth {
+  from { transform: translateY(1.75rem); }
+  to { transform: translateY(-1.75rem); }
+}
+
 @media (max-width: 990px) {
   .hero { min-height: max(35rem, 66vw); }
   .hero-copy { padding-top: 5rem; }

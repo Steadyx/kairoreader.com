@@ -1,5 +1,3 @@
-import { onCleanup, onMount } from "solid-js";
-import { mountParallax } from "../lib/parallax";
 import { CoverageSection } from "../components/home/CoverageSection";
 import { FaqSection } from "../components/home/FaqSection";
 import { FinalCtaSection } from "../components/home/FinalCtaSection";
@@ -11,11 +9,8 @@ import { PrivacySection } from "../components/home/PrivacySection";
 import { ReadingExperienceSection } from "../components/home/ReadingExperienceSection";
 
 export function HomePage() {
-  let main!: HTMLElement;
-  onMount(() => onCleanup(mountParallax(main)));
-
   return (
-    <main ref={main}>
+    <main>
       <HeroSection />
       <ReadingExperienceSection />
       <GallerySection />
