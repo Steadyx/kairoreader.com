@@ -40,3 +40,17 @@ jobs:
 
       - name: Check container build
         run: docker build --tag kairoreader-ci .
+
+      - name: Smoke-test served routes in Caddy
+        run: |
+          container=$(docker run --rm -d -p 127.0.0.1:18443:443 \
+            -e SITE_DOMAIN=localhost -e ACME_EMAIL=ci@example.invalid kairoreader-ci)
+          trap 'docker logs "$container"; docker rm -f "$container"' EXIT
+          for attempt in $(seq 1 15); do
+            if docker cp "$container:/data/caddy/pki/authorities/local/root.crt" "$RUNNER_TEMP/kairo-caddy.crt" 2>/dev/null && \
+              curl --fail --silent --max-time 2 --cacert "$RUNNER_TEMP/kairo-caddy.crt" https://localhost:18443/sitemap.xml >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          NODE_EXTRA_CA_CERTS="$RUNNER_TEMP/kairo-caddy.crt" node scripts/smoke-production.mjs https://localhost:18443

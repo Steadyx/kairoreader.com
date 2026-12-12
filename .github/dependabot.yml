@@ -8,6 +8,11 @@ updates:
       day: monday
       time: "03:15"
       timezone: Europe/London
+    # Solid 2 requires a coordinated renderer, compiler and hydration migration.
+    ignore:
+      - dependency-name: "solid-js"
+        update-types:
+          - "version-update:semver-major"
     groups:
       npm-minor-and-patch:
         patterns:
