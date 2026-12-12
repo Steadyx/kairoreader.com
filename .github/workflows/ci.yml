@@ -38,8 +38,13 @@ jobs:
       - name: Check and build
         run: npm run deploy:check
 
-      - name: Check container build
-        run: docker build --tag kairoreader-ci .
+      - name: Check local source build
+        run: docker build --tag kairoreader-source .
+
+      - name: Build the production image from the release archive
+        run: |
+          sh .cicd/package-release.sh "$RUNNER_TEMP/kairoreader-release.tgz"
+          docker build --tag kairoreader-ci - < "$RUNNER_TEMP/kairoreader-release.tgz"
 
       - name: Smoke-test served routes in Caddy
         run: |

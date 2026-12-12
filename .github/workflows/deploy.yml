@@ -72,21 +72,10 @@ jobs:
           chmod 600 ~/.ssh/kairoreader_deploy
           ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
-      - name: Package source
-        shell: bash
-        run: |
-          tar \
-            --exclude='.git' \
-            --exclude='node_modules' \
-            --exclude='dist' \
-            --exclude='.prerender' \
-            --exclude='.kairo' \
-            --exclude='.npm-cache' \
-            --exclude='.env' \
-            --exclude='*.local' \
-            -czf /tmp/kairoreader-release.tgz .
+      - name: Package the checked site for Caddy
+        run: sh .cicd/package-release.sh /tmp/kairoreader-release.tgz
 
-      - name: Upload source to VPS
+      - name: Upload release to VPS
         shell: bash
         run: |
           remote="${VPS_USER}@${VPS_HOST}"
