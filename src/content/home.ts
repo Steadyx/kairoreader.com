@@ -1,5 +1,5 @@
 import { siteContent } from "./site";
-import type { IconName, ImageContent, LinkContent, SectionHeadingContent } from "./types";
+import type { IconName, ImageContent, LinkContent } from "./types";
 
 export type ReadingModeContent = {
   variant: "reader" | "rsvp" | "bionic";
@@ -24,9 +24,10 @@ export type HomePageContent = {
     items: readonly { caption: string; description: string; image: ImageContent }[];
   };
   formats: {
-    heading: SectionHeadingContent;
+    title: string;
+    body: string;
     detailsAction: LinkContent;
-    items: readonly { name: string; category: string }[];
+    items: readonly { category: string; names: string }[];
     note: string;
   };
   privacy: {
@@ -173,26 +174,15 @@ export const homeContent = {
     ],
   },
   formats: {
-    heading: {
-      eyebrow: `${siteContent.brand.name} ${siteContent.release.badge} format support`,
-      title: "A home for your whole reading list.",
-      body:
-        "Choose a supported file from Android storage. Kairo detects it automatically, builds a local library entry and opens the same focused reading toolkit.",
-    },
-    detailsAction: { label: "Format details and limitations", href: "/supported-formats/", icon: "arrow" },
+    title: "Bring your own books.",
+    body: "Open the DRM-free ebooks and documents you already have on your Android device.",
+    detailsAction: { label: "See all format details", href: "/supported-formats/", icon: "arrow" },
     items: [
-      { name: "EPUB", category: "Ebook" },
-      { name: "MOBI", category: "Ebook" },
-      { name: "PRC", category: "Ebook" },
-      { name: "AZW", category: "Ebook" },
-      { name: "FB2", category: "Ebook" },
-      { name: "PDF", category: "Document" },
-      { name: "DOCX", category: "Document" },
-      { name: "TXT", category: "Text" },
-      { name: "Markdown", category: "Text" },
-      { name: "HTML", category: "Text" },
+      { category: "Ebooks", names: "EPUB, MOBI, PRC, AZW, FB2, FB2.ZIP" },
+      { category: "Documents", names: "PDF, DOCX" },
+      { category: "Text and web", names: "TXT, Markdown, HTML, HTM" },
     ],
-    note: "DRM-free files only. PDFs require selectable text; image-only and scanned PDFs are not supported yet.",
+    note: "PDFs need selectable text. Scans and image-only PDFs aren’t supported.",
   },
   privacy: {
     icon: "shield",

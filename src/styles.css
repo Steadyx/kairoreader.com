@@ -214,30 +214,6 @@ p + p, h2 + p, h3 + p { margin-top: 1em; }
     linear-gradient(120deg, #061832db 12%, #061832b8 33%, transparent 70%);
 }
 
-.section-heading {
-  max-width: 790px;
-}
-
-.section-heading h2,
-.tuning-copy h2,
-.gallery-heading h2,
-.privacy-grid h2,
-.open-card h2,
-.faq-intro h2,
-.coverage-head h2 {
-  margin-top: 0.8rem;
-  font-size: clamp(2.8rem, 5.5vw, 5rem);
-  line-height: 0.98;
-}
-
-.section-heading > p:last-child {
-  max-width: 650px;
-  margin: 1.5rem 0 0;
-  color: var(--text-soft);
-  font-size: 1.05rem;
-  line-height: 1.75;
-}
-
 /* The reading sample */
 #experience { margin-top: max(-5.1vw, -5.5rem); position: relative; padding-bottom: var(--pad); }
 .reading-demo { margin-top: clamp(2rem, 4vw, 4rem); align-items: center; }
@@ -297,92 +273,10 @@ p + p, h2 + p, h3 + p { margin-top: 1em; }
 .gallery-preview { text-align: center; }
 .gallery-preview .phone-frame { width: clamp(15rem, 23vw, 19rem); margin: auto; }
 .gallery-preview figcaption { margin: 2.5rem auto 0; max-width: 44ch; color: var(--body); min-height: 5lh; }
-.formats-section {
-  border-block: 1px solid var(--line);
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 45%),
-    var(--bg-soft);
-}
-
-.formats-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.text-link svg {
-  width: 17px;
-  transition: transform 180ms ease;
-}
-
-.text-link:hover {
-  color: var(--accent);
-}
-
-.text-link:hover svg {
-  transform: translateX(3px);
-}
-
-.format-grid {
-  display: grid;
-  margin-top: 4rem;
-  grid-template-columns: repeat(5, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-
-.format-card {
-  display: flex;
-  min-height: 150px;
-  padding: 1.15rem;
-  flex-direction: column;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  transition: background 180ms ease;
-}
-
-.format-card:hover {
-  background: var(--surface);
-}
-
-.format-card span {
-  color: var(--text-faint);
-  font-family: ui-monospace, monospace;
-  font-size: 0.62rem;
-}
-
-.format-card strong {
-  margin: auto 0 0.15rem;
-  font-family: "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
-.format-card small {
-  color: var(--text-faint);
-  font-size: 0.68rem;
-  font-weight: 650;
-  text-transform: uppercase;
-}
-
-.format-note {
-  margin: 1.25rem 0 0;
-  color: var(--text-faint);
-  font-size: 0.78rem;
-  line-height: 1.6;
-}
-
+#formats dl > div { display: grid; grid-template-columns: 8.5em 1fr; border-bottom: 1px solid var(--line); padding-block: 1.1em; }
+#formats dt { font-weight: 600; }
+#formats dd { color: var(--body); }
+.format-note { font-size: 0.94em; margin-top: 1.4em; }
 .privacy-section {
   color: #eaf7f5;
   background:
@@ -1320,8 +1214,6 @@ p + p, h2 + p, h3 + p { margin-top: 1em; }
     transition-duration: 0.01ms !important;
   }
 }
-.formats-section { background: var(--bg-soft); }
-.format-card { min-height: 120px; }
 .privacy-section { background: #252e3c; }
 .privacy-mark { border-radius: 50%; color: #b4c5af; }
 .privacy-section .eyebrow { color: #b5c6e7; }
