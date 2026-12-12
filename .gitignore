@@ -9,3 +9,6 @@ dist/
 .DS_Store
 *.local
 npm-debug.log*
+
+# Local design review captures
+.impeccable/build/
