@@ -71,8 +71,6 @@ function App(props: { initialPath?: string } = {}) {
       const url = new URL(anchor.href);
       if (url.origin === window.location.origin) {
         if (url.pathname === window.location.pathname && url.hash) {
-          event.preventDefault();
-          scrollToRouteTarget(url.hash);
           setMenuOpen(false);
           return;
         }

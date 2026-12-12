@@ -7,6 +7,8 @@ export type IconName =
   | "github"
   | "menu"
   | "moon"
+  | "pause"
+  | "pages"
   | "play"
   | "shield"
   | "sun"
