@@ -20,8 +20,12 @@ export function HomePage() {
       <ReadingExperienceSection />
       <GallerySection />
       <FormatsSection />
-      <PrivacySection />
-      <OpenSourceSection />
+      <div class="project-section">
+        <div class="content-wrap split">
+          <PrivacySection />
+          <OpenSourceSection />
+        </div>
+      </div>
       <FaqSection />
       <CoverageSection />
       <FinalCtaSection />

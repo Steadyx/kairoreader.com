@@ -1,5 +1,5 @@
 import { siteContent } from "./site";
-import type { IconName, ImageContent, LinkContent } from "./types";
+import type { ImageContent, LinkContent } from "./types";
 
 export type ReadingModeContent = {
   variant: "reader" | "rsvp" | "bionic";
@@ -31,37 +31,24 @@ export type HomePageContent = {
     note: string;
   };
   privacy: {
-    icon: IconName;
-    eyebrow: string;
     title: string;
     paragraphs: readonly string[];
     action: LinkContent;
   };
   openSource: {
-    eyebrow: string;
     title: string;
     body: string;
     actions: readonly LinkContent[];
   };
   faq: {
-    eyebrow: string;
     title: string;
     contactPrompt: string;
     contactLabel: string;
     contactHref: string;
     items: readonly { question: string; answer: string }[];
   };
-  coverage: {
-    eyebrow: string;
-    title: string;
-    body: string;
-  };
-  finalCta: {
-    image: ImageContent;
-    eyebrow: string;
-    title: string;
-    body: string;
-  };
+  coverage: { title: string };
+  finalCta: { title: string; body: string };
 };
 
 const reader = {
@@ -185,8 +172,6 @@ export const homeContent = {
     note: "PDFs need selectable text. Scans and image-only PDFs aren’t supported.",
   },
   privacy: {
-    icon: "shield",
-    eyebrow: "Local-first by design",
     title: "Your books are not our business.",
     paragraphs: [
       "Kairo has no account system, ads or analytics SDKs. Imported files, extracted content, progress, bookmarks and preferences stay in app-private storage.",
@@ -195,16 +180,14 @@ export const homeContent = {
     action: { label: "Read the privacy policy", href: "/privacy-policy/", icon: "arrow" },
   },
   openSource: {
-    eyebrow: "Free and open source",
-    title: "Built in the open. Shaped by readers.",
+    title: "Free and open source.",
     body:
-      "Inspect the code, report an issue or help make focused reading better. Kairo is a native Kotlin and Jetpack Compose project on GitHub.",
+      "Kairo is built with Kotlin and Jetpack Compose. Browse the code, report an issue or support development.",
     actions: [siteContent.actions.repository, siteContent.actions.support],
   },
   faq: {
-    eyebrow: "Questions, answered",
-    title: "Everything you need before the first page.",
-    contactPrompt: "Still wondering about a file or feature? Email",
+    title: "Common questions",
+    contactPrompt: "Have another question? Email",
     contactLabel: siteContent.contactEmail,
     contactHref: `mailto:${siteContent.contactEmail}`,
     items: [
@@ -239,20 +222,10 @@ export const homeContent = {
       },
     ],
   },
-  coverage: {
-    eyebrow: "Reading guides",
-    title: "Go deeper into the way Kairo reads.",
-    body: `Clear, focused guides to the formats and reading modes available in ${siteContent.brand.name} ${siteContent.release.badge}.`,
-  },
+  coverage: { title: "Reading guides" },
   finalCta: {
-    image: {
-      ...siteContent.brand.icon,
-      width: 88,
-      height: 88,
-    },
-    eyebrow: "Your next chapter, in motion",
-    title: "Read differently.",
-    body: `${siteContent.brand.name} is free on ${siteContent.release.platform} ${siteContent.release.minimumPlatformVersion} and newer.`,
+    title: "Open your next book.",
+    body: `Free on ${siteContent.release.platformRequirement}. No account needed.`,
   },
 } satisfies HomePageContent;
 

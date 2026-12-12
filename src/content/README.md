@@ -8,13 +8,13 @@ The files in this directory are the editable content layer for the site. Renderi
 - `home.ts` — the homepage, grouped by the same semantic sections shown in `HomePage.tsx`.
 - `privacy.ts` — the complete privacy page, including summary cards, data rows, prose sections, and contact CTA.
 - `seo.ts` — route metadata and the long-form reading guides.
-- `types.ts` — small shared content contracts such as links, images, icons, and section headings.
+- `types.ts` — shared content contracts for links, images, icons and policy entries.
 
 ## Editing rules
 
 1. Change shared facts once in `site.ts`. Other content should reference those values rather than repeat URLs, email addresses, or brand assets.
 2. Keep content semantic. Prefer `heading`, `modes`, or `summaryCards` over generic arrays of anonymous blocks.
-3. Use discriminated visual models when a section supports distinct presentations. The homepage reading modes and feature cards demonstrate this with `kind` fields.
+3. Use the reading mode’s `variant` to choose how the shared sample is displayed.
 4. Store complete image metadata together: source, alternative text, width, and height.
 5. Derive structured data from visible content. FAQ schema is generated from `homeContent.faq.items` so the two cannot drift.
 6. Use `satisfies` when adding a new content object. It validates the model while preserving useful literal types for renderers.
