@@ -31,21 +31,7 @@ export type FeatureContent = {
 };
 
 export type HomePageContent = {
-  hero: {
-    announcement: string;
-    title: { text: string; emphasis: string };
-    lede: string;
-    actions: { learnMore: LinkContent; support: LinkContent };
-    proofAriaLabel: string;
-    proofItems: readonly { icon: IconName; label: string }[];
-    visualAriaLabel: string;
-    screenshots: readonly { position: "back" | "middle" | "front"; image: ImageContent }[];
-    formatNote: { label: string; value: string };
-    localNote: { icon: IconName; title: string; body: string };
-    scrollCue: string;
-    principlesAriaLabel: string;
-    principles: readonly string[];
-  };
+  hero: { title: string; lede: string; screen: ImageContent };
   experience: {
     heading: SectionHeadingContent;
     modes: readonly ReadingModeContent[];
@@ -109,67 +95,18 @@ export type HomePageContent = {
   };
 };
 
+const reader = {
+  src: "/assets/screens/linen-2026.webp",
+  alt: "Alice’s Adventures in Wonderland in Kairo’s linen reading theme",
+  width: 810,
+  height: 1440,
+};
+
 export const homeContent = {
   hero: {
-    announcement: `${siteContent.brand.name} ${siteContent.release.badge} · Free on ${siteContent.release.platform}`,
-    title: {
-      text: "A little more space to",
-      emphasis: "read.",
-    },
-    lede:
-      "Your books. Your pace. A thoughtful Android reader that lets you settle into a page, find your focus, and keep the world on pause.",
-    actions: {
-      learnMore: { label: "See how it works", href: "#experience", icon: "arrow" },
-      support: { ...siteContent.actions.support, label: "Buy me a coffee" },
-    },
-    proofAriaLabel: "Kairo highlights",
-    proofItems: [
-      { icon: "check", label: "Free to use" },
-      { icon: "shield", label: "Local-first" },
-      { icon: "github", label: "Open source" },
-    ],
-    visualAriaLabel: "Kairo app screenshots",
-    screenshots: [
-      {
-        position: "back",
-        image: {
-          src: "/assets/screens/library-2026.webp",
-          alt: "Kairo library with imported books, progress and bookmarks",
-          width: 810,
-          height: 1440,
-        },
-      },
-      {
-        position: "middle",
-        image: {
-          src: "/assets/screens/linen-2026.webp",
-          alt: "Kairo reader in the warm linen theme",
-          width: 810,
-          height: 1440,
-        },
-      },
-      {
-        position: "front",
-        image: {
-          src: "/assets/screens/rsvp-2026.webp",
-          alt: "Kairo RSVP screen with a focused word and playback controls",
-          width: 810,
-          height: 1440,
-        },
-      },
-    ],
-    formatNote: {
-      label: "Bring your own files",
-      value: "EPUB · PDF · DOCX + more",
-    },
-    localNote: {
-      icon: "shield",
-      title: "Stays yours",
-      body: "Local books & progress",
-    },
-    scrollCue: "Scroll to explore",
-    principlesAriaLabel: "Kairo design principles",
-    principles: ["Speed without chaos.", "Focus without clutter.", "Your library without the cloud."],
+    title: "Get lost in a good book.",
+    lede: "A free Android reader for your ebooks and documents. Read page by page or one word at a time.",
+    screen: { ...reader, src: "/assets/screens/linen-preview.webp", width: 540, height: 960 },
   },
   experience: {
     heading: {

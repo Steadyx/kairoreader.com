@@ -1,69 +1,24 @@
-import { For } from "solid-js";
 import { homeContent } from "../../content/home";
-import { Icon } from "../ui/Icon";
+import { siteContent } from "../../content/site";
+import playIcon from "../../artwork/google-play.svg";
 import { PhoneFrame } from "../ui/PhoneFrame";
-import { PlayButton } from "../ui/PlayButton";
-
-const phoneClassByPosition = {
-  back: "hero-phone hero-phone-back",
-  middle: "hero-phone hero-phone-mid",
-  front: "hero-phone hero-phone-front",
-} as const;
 
 export function HeroSection() {
   const content = homeContent.hero;
+  const download = siteContent.actions.getKairo;
 
   return (
-    <>
-      <section class="hero section-pad" aria-labelledby="hero-title">
-        <div class="hero-grid content-wrap">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot" />
-              {content.announcement}
-            </p>
-            <h1 id="hero-title">
-              {content.title.text} <span>{content.title.emphasis}</span>
-            </h1>
-            <p class="hero-lede">{content.lede}</p>
-            <div class="hero-actions">
-              <PlayButton />
-              <a class="button-secondary" href={content.actions.learnMore.href}>
-                {content.actions.learnMore.label}
-                <Icon name={content.actions.learnMore.icon} />
-              </a>
-            </div>
-            <div class="hero-proof" aria-label={content.proofAriaLabel}>
-              <For each={content.proofItems}>
-                {(item) => (
-                  <span>
-                    <Icon name={item.icon} /> {item.label}
-                  </span>
-                )}
-              </For>
-            </div>
-          </div>
-
-          <div class="hero-visual" aria-label={content.visualAriaLabel}>
-            <span class="visual-kicker">A quieter kind of screen time</span>
-            <For each={content.screenshots.filter((shot) => shot.position !== "back")}>
-              {(screenshot) => (
-                <PhoneFrame class={phoneClassByPosition[screenshot.position]} image={screenshot.image} />
-              )}
-            </For>
-          </div>
-        </div>
-        <div class="scroll-cue content-wrap" aria-hidden="true">
-          <span>{content.scrollCue}</span>
-          <i />
-        </div>
-      </section>
-
-      <section class="intro-strip" aria-label={content.principlesAriaLabel}>
-        <div class="content-wrap intro-strip-grid">
-          <For each={content.principles}>{(principle) => <p>{principle}</p>}</For>
-        </div>
-      </section>
-    </>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="landscape" aria-hidden="true" />
+      <div class="hero-copy">
+        <h1 id="hero-title">{content.title}</h1>
+        <p>{content.lede}</p>
+        <a class="play-button" href={download.href} target="_blank" rel="noreferrer">
+          <img src={playIcon} width="29" height="32" alt="" />
+          <span><small>Get it on</small> {download.label}</span>
+        </a>
+      </div>
+      <PhoneFrame image={content.screen} eager />
+    </section>
   );
 }
