@@ -4,8 +4,8 @@
   "description": "A focused Android reader for ebooks and documents with adaptive RSVP, Bionic Reading and local progress.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#071011",
-  "theme_color": "#071011",
+  "background_color": "#091b32",
+  "theme_color": "#091b32",
   "icons": [
     {
       "src": "/assets/kairo-icon.png",
