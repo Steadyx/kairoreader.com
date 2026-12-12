@@ -1,15 +1,10 @@
 import { siteContent } from "./site";
-import type { BionicSampleContent, IconName, ImageContent, LinkContent, SectionHeadingContent } from "./types";
+import type { IconName, ImageContent, LinkContent, SectionHeadingContent } from "./types";
 
 export type ReadingModeContent = {
-  number: string;
   variant: "reader" | "rsvp" | "bionic";
-  eyebrow: string;
-  title: string;
-  body: string;
-  visual:
-    | { kind: "phone"; image: ImageContent }
-    | ({ kind: "bionic" } & BionicSampleContent);
+  name: string;
+  description: string;
 };
 
 type ThemeSwatch = "lightTheme" | "sepiaTheme" | "darkTheme" | "nordTheme" | "cyberTheme" | "forestTheme";
@@ -33,8 +28,13 @@ export type FeatureContent = {
 export type HomePageContent = {
   hero: { title: string; lede: string; screen: ImageContent };
   experience: {
-    heading: SectionHeadingContent;
+    title: string;
     modes: readonly ReadingModeContent[];
+    sample: string;
+    source: string;
+    play: string;
+    pause: string;
+    replay: string;
   };
   formats: {
     heading: SectionHeadingContent;
@@ -109,59 +109,29 @@ export const homeContent = {
     screen: { ...reader, src: "/assets/screens/linen-preview.webp", width: 540, height: 960 },
   },
   experience: {
-    heading: {
-      eyebrow: "One continuous reading flow",
-      title: "Find your reading rhythm.",
-      body:
-        "Kairo keeps the library, the page and your accelerated reading modes connected. Pick the experience that fits the next passage.",
-    },
+    title: "Three ways to read.",
     modes: [
       {
-        number: "01",
         variant: "reader",
-        eyebrow: "Reader",
-        title: "Stay with the whole page.",
-        body: "Scrollable chapters, inline images, table of contents, bookmarks, progress and a movable focus word.",
-        visual: {
-          kind: "phone",
-          image: {
-            src: "/assets/screens/linen-2026.webp",
-            alt: "Alice’s Adventures in Wonderland in Kairo’s warm linen reading theme",
-            width: 810,
-            height: 1440,
-          },
-        },
+        name: "Reader",
+        description: "Scroll through a chapter at your own pace, with illustrations and bookmarks in place. Switch modes without losing your line.",
       },
       {
-        number: "02",
         variant: "rsvp",
-        eyebrow: "Adaptive RSVP",
-        title: "Give every word one clear place.",
-        body: "ORP alignment and timing shaped by punctuation, length, syllables, clauses and readability.",
-        visual: {
-          kind: "phone",
-          image: {
-            src: "/assets/screens/rsvp-2026.webp",
-            alt: "Kairo RSVP mode with a focused word and surrounding sentence context",
-            width: 810,
-            height: 1440,
-          },
-        },
+        name: "Adaptive RSVP",
+        description: "Keep your eyes in one place as words pass by. Kairo adjusts the timing for punctuation, syllables and longer words. Try this short example.",
       },
       {
-        number: "03",
         variant: "bionic",
-        eyebrow: "Bionic Reading",
-        title: "Move in larger, focused pieces.",
-        body: "Timed text chunks with emphasised beginnings give you momentum while keeping more sentence context in view.",
-        visual: {
-          kind: "bionic",
-          ariaLabel: "Example of Bionic Reading with emphasised word beginnings",
-          words: ["Reading", "should", "feel", "intentional.", "Context", "creates", "momentum."],
-          controls: { previous: "‹", next: "›", playIcon: "play" },
-        },
+        name: "Bionic Reading",
+        description: "Read several words together, with the start of each word in bold. In Kairo, these groups advance at your chosen pace.",
       },
     ],
+    sample: "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.",
+    source: "Alice’s Adventures in Wonderland, Lewis Carroll",
+    play: "Play sample",
+    pause: "Pause",
+    replay: "Replay",
   },
   formats: {
     heading: {

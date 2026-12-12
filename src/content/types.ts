@@ -41,13 +41,3 @@ export type NumberedContentItem = {
   title: string;
   body: string;
 };
-
-export type BionicSampleContent = {
-  ariaLabel: string;
-  words: readonly string[];
-  controls: {
-    previous: string;
-    next: string;
-    playIcon: IconName;
-  };
-};
