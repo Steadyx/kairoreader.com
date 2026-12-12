@@ -12,8 +12,8 @@ export function PrivacyPage() {
           <a class="back-link" href={content.backAction.href}>
             <Icon name={content.backAction.icon} /> {content.backAction.label}
           </a>
-          <p class="eyebrow">{content.eyebrow}</p>
           <h1>{content.title}</h1>
+          <p class="policy-date">{content.eyebrow}</p>
           <p class="article-summary">{content.summary}</p>
           <div class="privacy-summary">
             <For each={content.summaryCards}>
@@ -27,14 +27,13 @@ export function PrivacyPage() {
             </For>
           </div>
           <section class="policy-section">
-            <p class="eyebrow">{content.dataSection.eyebrow}</p>
+            <h2>{content.dataSection.eyebrow}</h2>
             <div class="policy-rows">
               <For each={content.dataSection.rows}>
-                {(row, index) => (
+                {(row) => (
                   <article>
-                    <span>{String(index() + 1).padStart(2, "0")}</span>
                     <div>
-                      <h2>{row.title}</h2>
+                      <h3>{row.title}</h3>
                       <p>{row.body}</p>
                     </div>
                   </article>
@@ -52,7 +51,6 @@ export function PrivacyPage() {
           </For>
           <aside class="contact-card">
             <div>
-              <p class="eyebrow">{content.contact.eyebrow}</p>
               <h2>{content.contact.title}</h2>
               <p>{content.contact.body}</p>
             </div>
