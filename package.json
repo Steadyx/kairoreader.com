@@ -27,14 +27,14 @@
     "container:down": "node scripts/kairo.mjs container-stop"
   },
   "dependencies": {
-    "solid-js": "^1.9.20"
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.7.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.4",
     "vite-plugin-solid": "^2.11.17"
   }
 }
